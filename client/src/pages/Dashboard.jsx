@@ -41,13 +41,11 @@ const Dashboard = () => {
 
   return (
     <div>
-      {/* Page Title Header */}
       <div className="page-header">
         <h2 className="page-title">Security Overview</h2>
         <p className="page-subtitle">Simple credit card transaction prediction analytics.</p>
       </div>
 
-      {/* KPI Stats Panel Grid */}
       <div className="kpi-grid">
         <KPICard
           title="Total Predictions"

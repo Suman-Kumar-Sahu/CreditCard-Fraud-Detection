@@ -52,14 +52,13 @@ const Register = () => {
           textAlign: 'center'
         }}
       >
-        {/* Brand Logo */}
-        <div 
-          style={{ 
-            display: 'inline-flex', 
-            padding: '12px', 
-            borderRadius: '14px', 
-            backgroundColor: 'rgba(99, 102, 241, 0.08)', 
-            marginBottom: '16px' 
+        <div
+          style={{
+            display: 'inline-flex',
+            padding: '12px',
+            borderRadius: '14px',
+            backgroundColor: 'rgba(99, 102, 241, 0.08)',
+            marginBottom: '16px'
           }}
         >
           <span style={{ fontSize: '40px' }}>🛡️</span>

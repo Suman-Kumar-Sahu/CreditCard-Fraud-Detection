@@ -6,7 +6,6 @@ const TransactionForm = () => {
   const [time, setTime] = useState('3600');
   const [amount, setAmount] = useState('125.00');
   
-  // Set up V1-V28 initial states
   const [vFeatures, setVFeatures] = useState(() => {
     const initial = {};
     for (let i = 1; i <= 28; i++) {
@@ -17,7 +16,7 @@ const TransactionForm = () => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [result, setResult] = useState(null); // stores { transaction, prediction }
+  const [result, setResult] = useState(null);
 
   const handleVChange = (e) => {
     const { name, value } = e.target;
@@ -27,7 +26,6 @@ const TransactionForm = () => {
     }));
   };
 
-  // Generates typical features of a legitimate transaction
   const generateLegit = () => {
     setTime(Math.floor(Math.random() * 172800).toString());
     setAmount((Math.random() * 500).toFixed(2));
@@ -41,17 +39,15 @@ const TransactionForm = () => {
     setResult(null);
   };
 
-  // Generates typical features of a fraudulent transaction
   const generateFraud = () => {
     setTime(Math.floor(Math.random() * 172800).toString());
-    setAmount((1000 + Math.random() * 8000).toFixed(2)); // High transaction amount
+    setAmount((1000 + Math.random() * 8000).toFixed(2));
     
     const newV = {};
     for (let i = 1; i <= 28; i++) {
       newV[`v${i}`] = ((Math.random() - 0.5) * 1.2).toFixed(3);
     }
     
-    // Inject anomalies typical of credit fraud (PCA anomalies)
     newV['v14'] = (-4.5 - Math.random() * 4).toFixed(3);
     newV['v17'] = (-4.0 - Math.random() * 3).toFixed(3);
     newV['v12'] = (-3.5 - Math.random() * 3).toFixed(3);
@@ -68,7 +64,6 @@ const TransactionForm = () => {
     setError(null);
     setResult(null);
 
-    // Format fields
     const payload = {
       time: parseFloat(time),
       amount: parseFloat(amount),
@@ -92,7 +87,6 @@ const TransactionForm = () => {
 
   return (
     <div className="grid-container">
-      {/* Form Card */}
       <div className="col-7">
         <div className="card-custom">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
@@ -100,7 +94,6 @@ const TransactionForm = () => {
               Transaction Prediction Tool
             </h3>
             
-            {/* Helper Buttons */}
             <div style={{ display: 'flex', gap: '8px' }}>
               <button
                 type="button"
@@ -154,7 +147,6 @@ const TransactionForm = () => {
               </div>
             </div>
 
-            {/* V1-V28 Accordion features */}
             <details className="accordion-custom" style={{ marginBottom: '24px' }}>
               <summary className="accordion-summary-custom">
                 <span>Modify PCA Dimensional Features (V1 - V28)</span>
@@ -203,10 +195,9 @@ const TransactionForm = () => {
         </div>
       </div>
 
-      {/* Prediction Results Card */}
       <div className="col-5">
         {result ? (
-          <div 
+          <div
             className={`card-custom ${result.prediction.prediction === 'Fraud' ? 'glow-error' : ''}`}
             style={{
               height: '100%',
@@ -215,13 +206,12 @@ const TransactionForm = () => {
               borderStyle: 'solid'
             }}
           >
-            {/* Header result */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-              <div 
-                className="avatar-circle" 
-                style={{ 
-                  backgroundColor: result.prediction.prediction === 'Fraud' ? 'var(--error)' : 'var(--success)', 
-                  width: '52px', 
+              <div
+                className="avatar-circle"
+                style={{
+                  backgroundColor: result.prediction.prediction === 'Fraud' ? 'var(--error)' : 'var(--success)',
+                  width: '52px',
                   height: '52px',
                   fontSize: '22px'
                 }}
@@ -229,8 +219,8 @@ const TransactionForm = () => {
                 {result.prediction.prediction === 'Fraud' ? '⚠️' : '✅'}
               </div>
               <div>
-                <h3 style={{ 
-                  color: result.prediction.prediction === 'Fraud' ? 'var(--error)' : 'var(--success)', 
+                <h3 style={{
+                  color: result.prediction.prediction === 'Fraud' ? 'var(--error)' : 'var(--success)',
                   fontWeight: 800,
                   fontSize: '20px',
                   margin: 0
@@ -245,7 +235,6 @@ const TransactionForm = () => {
 
             <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)', margin: '16px 0' }} />
 
-            {/* Explanations SHAP chart */}
             <ShapExplainability
               shapValues={result.prediction.shapValues}
               baseValue={result.prediction.baseValue}
@@ -253,7 +242,7 @@ const TransactionForm = () => {
             />
           </div>
         ) : (
-          <div 
+          <div
             className="card-custom"
             style={{
               height: '100%',

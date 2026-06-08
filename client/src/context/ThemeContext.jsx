@@ -13,7 +13,6 @@ export const ThemeModeProvider = ({ children }) => {
 
   useEffect(() => {
     localStorage.setItem('theme', mode);
-    // Bind global HTML data attribute for custom CSS rules
     document.documentElement.setAttribute('data-theme', mode);
   }, [mode]);
 

@@ -9,25 +9,20 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
     );
   }
 
-  // 1. Process SHAP values: parse, sort by absolute impact
   const shapList = Object.entries(shapValues).map(([feature, val]) => ({
     feature,
     value: parseFloat(val),
     absVal: Math.abs(parseFloat(val)),
   }));
 
-  // Sort descending by absolute impact
   shapList.sort((a, b) => b.absVal - a.absVal);
 
-  // Keep top 10 features for clean visualization
   const topFeatures = shapList.slice(0, 10);
 
-  // Determine max absolute value for scaling the bar widths
   const maxAbsVal = Math.max(...topFeatures.map((f) => f.absVal), 0.1);
 
   return (
     <div style={{ padding: '4px 0' }}>
-      {/* Title & Help */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <h4 style={{ fontSize: '15px', fontWeight: 700, margin: 0 }}>
@@ -35,7 +30,7 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
           </h4>
           <span style={{ fontSize: '13px', color: 'var(--text-secondary)', cursor: 'help' }} title="SHAP values show how much each transaction feature pushed the prediction score away from the model's average baseline.">❓</span>
         </div>
-        <span 
+        <span
           style={{
             fontSize: '11px',
             border: '1px solid var(--border-color)',
@@ -49,7 +44,6 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
         </span>
       </div>
 
-      {/* Axis Guide */}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
         <span style={{ color: 'var(--success)', fontWeight: 700, fontSize: '11px' }}>
           ← Pushes toward Legitimate
@@ -61,25 +55,20 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
 
       <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)', marginBottom: '16px' }} />
 
-      {/* SHAP Bars list */}
       <div className="shap-bar-container">
         {topFeatures.map((f) => {
           const isPositive = f.value > 0;
-          const percentage = (f.absVal / maxAbsVal) * 50; // Max width is 50% from center
+          const percentage = (f.absVal / maxAbsVal) * 50;
 
           return (
             <div key={f.feature} className="shap-row">
-              {/* Feature name label */}
               <div className="shap-label">
                 {f.feature}
               </div>
 
-              {/* Bar Wrapper */}
               <div className="shap-track">
-                {/* Center line */}
                 <div className="shap-center-line" />
 
-                {/* Left (Negative / Legit) Bar */}
                 {!isPositive && (
                   <div
                     className="shap-bar-left"
@@ -87,7 +76,6 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
                   />
                 )}
 
-                {/* Right (Positive / Fraud) Bar */}
                 {isPositive && (
                   <div
                     className="shap-bar-right"
@@ -96,8 +84,7 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
                 )}
               </div>
 
-              {/* SHAP value label */}
-              <div 
+              <div
                 className="shap-value-text"
                 style={{ color: isPositive ? 'var(--error)' : 'var(--success)' }}
               >
@@ -108,13 +95,12 @@ const ShapExplainability = ({ shapValues, baseValue, predictionResult }) => {
         })}
       </div>
 
-      {/* Decision Summary Text */}
-      <div 
-        style={{ 
-          marginTop: '20px', 
-          padding: '12px', 
-          borderRadius: '8px', 
-          backgroundColor: 'var(--bg-primary)', 
+      <div
+        style={{
+          marginTop: '20px',
+          padding: '12px',
+          borderRadius: '8px',
+          backgroundColor: 'var(--bg-primary)',
           border: '1px solid var(--border-color)',
           textAlign: 'left'
         }}

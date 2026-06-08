@@ -8,7 +8,6 @@ const Navbar = () => {
 
   return (
     <header className="navbar-custom">
-      {/* Left Side: Brand Logo and Title */}
       <div className="navbar-brand">
         <span style={{ fontSize: 28 }}>🛡️</span>
         <span className="navbar-brand-text">
@@ -16,12 +15,10 @@ const Navbar = () => {
         </span>
       </div>
 
-      {/* Right Side: Theme toggle, profile badge, logout */}
       <div className="navbar-actions">
-        {/* Light/Dark mode switcher */}
-        <button 
-          className="icon-btn" 
-          onClick={toggleTheme} 
+        <button
+          className="icon-btn"
+          onClick={toggleTheme}
           title={`Switch to ${mode === 'light' ? 'Dark' : 'Light'} Mode`}
         >
           {mode === 'dark' ? (
@@ -31,7 +28,6 @@ const Navbar = () => {
           )}
         </button>
 
-        {/* User info */}
         {user && (
           <div className="nav-user-info">
             <div className="nav-user-details" style={{ display: 'block' }}>
@@ -49,10 +45,9 @@ const Navbar = () => {
           </div>
         )}
 
-        {/* Logout button */}
-        <button 
-          className="icon-btn icon-btn-danger" 
-          onClick={logout} 
+        <button
+          className="icon-btn icon-btn-danger"
+          onClick={logout}
           title="Log Out"
           style={{ marginLeft: '4px' }}
         >

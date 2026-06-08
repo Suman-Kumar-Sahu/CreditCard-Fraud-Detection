@@ -10,7 +10,6 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [loading, setLoading] = useState(true);
 
-  // Synchronize authentication states on load
   useEffect(() => {
     const initAuth = async () => {
       const savedToken = localStorage.getItem('token');

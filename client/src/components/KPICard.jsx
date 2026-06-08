@@ -10,7 +10,7 @@ const KPICard = ({ title, value, icon, color, subtitle, trend }) => {
         <div className="kpi-value">{value}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
           {trend && (
-            <span 
+            <span
               style={{
                 fontSize: '11px',
                 fontWeight: 700,

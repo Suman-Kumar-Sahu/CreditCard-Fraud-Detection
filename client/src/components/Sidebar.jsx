@@ -16,7 +16,6 @@ const Sidebar = () => {
   return (
     <aside className="sidebar-custom">
       <div>
-        {/* Operations navigation section */}
         <div className="sidebar-menu-title">
           Operations
         </div>
@@ -40,7 +39,6 @@ const Sidebar = () => {
         </ul>
       </div>
 
-      {/* Security note footer */}
       <div className="sidebar-footer">
         <div className="sidebar-note">
           <span style={{ fontSize: 18 }}>🛡️</span>

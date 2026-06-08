@@ -1,14 +1,13 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: '', // Using relative URLs because Vite proxies /api to http://localhost:5000 in dev
+  baseURL: '',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Request interceptor to attach JWT token
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -22,7 +21,6 @@ api.interceptors.request.use(
   }
 );
 
-// Response interceptor for handling global errors (like token expirations)
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -31,7 +29,6 @@ api.interceptors.response.use(
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       
-      // Only redirect if we are not already on login/register screens
       const path = window.location.pathname;
       if (path !== '/login' && path !== '/register') {
         window.location.href = '/login';

@@ -10,7 +10,6 @@ import TransactionForm from './components/TransactionForm';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 
-// Private Route Gate check
 const PrivateRoute = ({ children }) => {
   const { token, loading } = useAuth();
   
@@ -25,26 +24,20 @@ const PrivateRoute = ({ children }) => {
   return token ? children : <Navigate to="/login" replace />;
 };
 
-// Dashboard layout binding Sidebar + Navbar + Content
 const DashboardLayout = () => {
   return (
     <div className="app-layout">
-      {/* Top Navbar */}
       <Navbar />
       
-      {/* Main Body */}
       <div className="app-body">
-        {/* Navigation Sidebar */}
         <Sidebar />
         
-        {/* Content Container */}
         <main className="main-content-custom">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/predict" element={<TransactionForm />} />
             <Route path="/history" element={<PredictionHistory />} />
             
-            {/* Catch-all redirection */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
@@ -59,11 +52,9 @@ const App = () => {
       <AuthProvider>
         <Router>
           <Routes>
-            {/* Auth screens */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Application screens under surveillance layout */}
             <Route
               path="/*"
               element={

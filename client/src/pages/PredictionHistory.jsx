@@ -3,19 +3,16 @@ import api from '../services/api';
 import ShapExplainability from '../components/ShapExplainability';
 
 const PredictionHistory = () => {
-  // Table lists states
   const [predictions, setPredictions] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Filters state
   const [predictionFilter, setPredictionFilter] = useState('');
   const [minAmount, setMinAmount] = useState('');
   const [maxAmount, setMaxAmount] = useState('');
 
-  // Modal detail states
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedTx, setSelectedTx] = useState(null);
 
@@ -48,7 +45,7 @@ const PredictionHistory = () => {
 
   const handleFilterSubmit = (e) => {
     e.preventDefault();
-    setPage(1); // Reset to first page
+    setPage(1);
     fetchPredictions();
   };
 
@@ -57,7 +54,6 @@ const PredictionHistory = () => {
     setMinAmount('');
     setMaxAmount('');
     setPage(1);
-    // Trigger update asynchronously
     setTimeout(fetchPredictions, 50);
   };
 
@@ -76,13 +72,11 @@ const PredictionHistory = () => {
 
   return (
     <div>
-      {/* Title */}
       <div className="page-header">
         <h2 className="page-title">Prediction History</h2>
         <p className="page-subtitle">Index of all logged transaction prediction assessments.</p>
       </div>
 
-      {/* Filter panel card */}
       <div className="card-custom" style={{ marginBottom: '24px' }}>
         <form onSubmit={handleFilterSubmit}>
           <div className="grid-container" style={{ gap: '16px', alignItems: 'flex-end' }}>
@@ -136,7 +130,6 @@ const PredictionHistory = () => {
         </form>
       </div>
 
-      {/* Predictions Table */}
       {error && (
         <div className="alert-custom alert-custom-error">
           <span>⚠️</span> {error}
@@ -203,12 +196,11 @@ const PredictionHistory = () => {
             </table>
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="pagination-container">
-              <button 
+              <button
                 type="button"
-                className="pagination-btn" 
+                className="pagination-btn"
                 disabled={page === 1}
                 onClick={() => setPage(prev => Math.max(prev - 1, 1))}
               >
@@ -224,9 +216,9 @@ const PredictionHistory = () => {
                   {p}
                 </button>
               ))}
-              <button 
+              <button
                 type="button"
-                className="pagination-btn" 
+                className="pagination-btn"
                 disabled={page === totalPages}
                 onClick={() => setPage(prev => Math.min(prev + 1, totalPages))}
               >
@@ -237,7 +229,6 @@ const PredictionHistory = () => {
         </>
       )}
 
-      {/* Details Dialog containing SHAP explanation */}
       {detailOpen && selectedTx && (
         <div className="modal-overlay" onClick={handleCloseDetails}>
           <div className="modal-container" onClick={(e) => e.stopPropagation()}>
@@ -247,15 +238,14 @@ const PredictionHistory = () => {
             </div>
             <div className="modal-body">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {/* Stats overview */}
-                <div 
-                  style={{ 
-                    display: 'grid', 
-                    gridTemplateColumns: 'repeat(3, 1fr)', 
-                    gap: '12px', 
-                    backgroundColor: 'var(--bg-primary)', 
-                    padding: '16px', 
-                    borderRadius: '12px', 
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: '12px',
+                    backgroundColor: 'var(--bg-primary)',
+                    padding: '16px',
+                    borderRadius: '12px',
                     border: '1px solid var(--border-color)',
                   }}
                 >
@@ -275,14 +265,12 @@ const PredictionHistory = () => {
                   </div>
                 </div>
 
-                {/* SHAP Chart */}
                 <ShapExplainability
                   shapValues={selectedTx.prediction.shapValues}
                   baseValue={selectedTx.prediction.baseValue}
                   predictionResult={selectedTx.prediction.prediction}
                 />
 
-                {/* V1-V28 Values Accordion */}
                 <details className="accordion-custom" style={{ marginTop: '8px' }}>
                   <summary className="accordion-summary-custom">
                     <span>Inspect Original Feature Matrix (V1 - V28)</span>

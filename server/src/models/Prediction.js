@@ -69,7 +69,6 @@ const PredictionSchema = new mongoose.Schema(
   }
 );
 
-// Index for pagination and sorting
 PredictionSchema.index({ createdAt: -1 });
 
 module.exports = mongoose.model('Prediction', PredictionSchema);
